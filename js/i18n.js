@@ -135,6 +135,8 @@
       'education.t20': 'Rappresentante degli studenti della classe di laurea L-43.',
       'education.t21': 'Convegni, workshop e webinar',
       'education.t22': 'Formazione e incontri scientifici',
+      'education.m17': 'Corso: L’editoria scientifica open access: come scegliere un editore e una rivista per pubblicare',
+      'education.m18': 'Università di Firenze',
       'education.m02': 'Stoccolma, Svezia',
       'education.m07': 'Seminario: Nuove opportunità professionali per i biologi nel mondo dell’arte e dei beni culturali',
       'education.m12': 'Sapienza Università di Roma',
