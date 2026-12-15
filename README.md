@@ -52,17 +52,14 @@ tools, institutions and species are kept from being translated.
 
 ## Deployment
 
-Live at <https://mariagiuliamartinelli.github.io/>. Every push to `main`
-republishes it through `.github/workflows/deploy.yml` — there is no staging step,
-so what you push is what goes online.
+Live at <https://mariagiuliamartinelli.github.io/>. GitHub Pages publishes the
+repository straight from the `main` branch: every push to `main` goes online as
+it is, with no build step and no staging step.
 
 Two conditions live outside the repository and are worth knowing if a deploy
 ever stops working: the repository has to stay **public** (Pages does not serve
-a private repository on a free plan), and **Settings → Pages → Source** has to
-be **GitHub Actions** rather than a branch.
-
-The workflow itself does no building: it checks out the repository, uploads it
-as-is and hands it to Pages.
+a private repository on a free plan), and **Settings, Pages, Source** has to
+stay on **Deploy from a branch**, with branch `main` and folder `/`.
 
 ## Before changing anything
 

@@ -32,7 +32,7 @@ robots.txt          consente l'indicizzazione, esclude il PDF, punta alla sitema
 site.webmanifest    nome, colori e icone (è l'unico a referenziare icon-512.png)
 README.md           cosa è il sito, come si guarda, come si pubblica
 NOTES.md           questo file
-.github/workflows/deploy.yml   pubblica il repo così com'è a ogni push su main
+.github/            niente workflow: Pages pubblica da main
 ```
 
 `404.html` usa percorsi **root-assoluti** (`/css/style.css`): GitHub la serve
@@ -357,35 +357,31 @@ lo stesso gradiente e i font del sito e fanne uno screenshot a quella misura.
 
 ## Deploy
 
-**Il sito è online.** Ogni push su `main` fa ripartire il workflow e
-ripubblica: non c'è nessun passaggio manuale, e non c'è nessuna anteprima prima
-della messa online. Quello che pushi è quello che si vede.
+**Il sito è online.** Pages pubblica il repository direttamente dal branch
+`main`: ogni push va online così com'è, senza build e senza anteprima. Quello che
+pushi è quello che si vede.
 
 Due condizioni stanno fuori dal repo e vanno tenute a mente se un giorno il
 deploy smette di funzionare:
 
-1. il repo deve essere **pubblico** — Pages non serve un repo privato con un
+1. il repo deve essere **pubblico**: Pages non serve un repo privato con un
    piano gratuito, e un repo `<utente>.github.io` privato semplicemente non
    risponde
-2. **Settings → Pages → Source** deve essere su **GitHub Actions**, non su
-   *Deploy from a branch*
+2. **Settings, Pages, Source** deve restare su **Deploy from a branch**, con
+   branch `main` e cartella `/`
 
-Per fermare temporaneamente le pubblicazioni automatiche basta commentare le due
-righe `push:` in `deploy.yml`: il workflow resta lanciabile a mano dalla tab
-Actions.
-
-`.github/workflows/deploy.yml` fa checkout, `upload-pages-artifact` con
-`path: '.'` e `deploy-pages`: nessun build, il repo **è** il sito.
-
-Ha sostituito il workflow Hugo Blox che stava qui prima e che girava
-`hugo --minify`: dopo la rimozione del sito Hugo quel workflow sarebbe fallito a
-ogni push, e con Pages impostato su "GitHub Actions" il sito nuovo non sarebbe
-mai andato online. Sono stati rimossi anche `import-publications.yml` (importava
-BibTeX in `content/publication/`, cartella che non esiste più) e
+Fino al 15/12/2026 la pubblicazione passava per un workflow di Actions
+(`.github/workflows/deploy.yml`: checkout, `upload-pages-artifact` con
+`path: '.'`, `deploy-pages`). È stato rimosso perché la sorgente di Pages è
+tornata su *Deploy from a branch*: in quella modalità il passo finale del
+workflow non trova nessuna destinazione e fallisce a ogni push, mentre il sito
+viene pubblicato lo stesso dal branch. Prima di lui c'era il workflow Hugo Blox
+che girava `hugo --minify`; sono stati rimossi anche `import-publications.yml`
+(importava BibTeX in `content/publication/`, cartella che non esiste più) e
 `updater-wip.yml` (girava solo per l'organizzazione HugoBlox).
 
-Se il deploy non parte, controlla in **Settings → Pages** che *Source* sia
-**GitHub Actions** e non *Deploy from a branch*.
+Se il sito non si aggiorna, controlla in **Settings, Pages** che *Source* sia
+*Deploy from a branch* su `main` e `/`.
 
 ---
 
