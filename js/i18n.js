@@ -4,7 +4,7 @@
    The HTML on disk is the English version — the source of truth. This script
    only ever *replaces* text that is already on the page; it never reveals
    anything. With JavaScript off, or if this file fails to load, the whole site
-   still reads in English and nothing goes missing (CLAUDE.md, invariant 1).
+   still reads in English and nothing goes missing (NOTES.md, invariant 1).
 
    It must run BEFORE gsap/main.js: Italian runs ~10-15% longer than English,
    so the text has to be final before ScrollTrigger measures the layout.

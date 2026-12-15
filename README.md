@@ -66,7 +66,7 @@ as-is and hands it to Pages.
 
 ## Before changing anything
 
-Read [`CLAUDE.md`](CLAUDE.md). It records five invariants that were each a real
+Read [`NOTES.md`](NOTES.md). It records five invariants that were each a real
 bug — content visibility that must never depend on JavaScript, a background
 gradient anchored to the measured footer height, one text column per page,
 media queries that have to match their container's `display`, and grid tracks

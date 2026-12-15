@@ -31,7 +31,7 @@ sitemap.xml         le sei pagine, per i motori di ricerca
 robots.txt          consente l'indicizzazione, esclude il PDF, punta alla sitemap
 site.webmanifest    nome, colori e icone (è l'unico a referenziare icon-512.png)
 README.md           cosa è il sito, come si guarda, come si pubblica
-CLAUDE.md           questo file
+NOTES.md           questo file
 .github/workflows/deploy.yml   pubblica il repo così com'è a ogni push su main
 ```
 
@@ -397,7 +397,7 @@ branch principale: main  (ha il merge, è quello buono)
 remote:            git@github.com:mariagiuliamartinelli/mariagiuliamartinelli.github.io  (SSH)
 ```
 
-**Non esiste nessun sito Hugo online.** Il `CLAUDE.md` precedente dava per
+**Non esiste nessun sito Hugo online.** Il `NOTES.md` precedente dava per
 scontato che `mariagiuliamartinelli.github.io` fosse pubblicato con Hugo: è
 falso, quell'URL risponde 404 e il repo non esisteva proprio. `origin/main`
 puntava a `5879dee`, un commit che non si trova in nessun repo raggiungibile
